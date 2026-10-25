@@ -30,6 +30,7 @@ Dari kalkulator zakat bawaan, halaman kampanye siap bagikan, hingga laporan real
 
 ### 🕌 Buat Kampanye dalam Hitungan Menit
 Buat kampanye **Zakat Fitrah, Zakat Mal, Infaq, Sedekah, Wakaf**, atau **Qurban**. Dapatkan halaman kampanye yang langsung bisa dibagikan ke jamaah via WhatsApp.
+Deskripsi ditulis dengan editor Markdown, kampanye bisa diberi gambar sampul (maks. 5 MB), dan kampanye bisa diubah atau dihapus dari dashboard.
 
 ### 🧮 Kalkulator Zakat Terintegrasi
 Kalkulator **Zakat Fitrah, Zakat Mal, dan Zakat Profesi** yang akurat. Donatur langsung tahu berapa kewajiban zakatnya dan bisa langsung bayar di halaman yang sama.
@@ -97,6 +98,31 @@ Sadaqo didukung oleh **[Mayar](https://mayar.id)** — platform pembayaran terpe
 Tidak perlu kartu kredit. Tidak perlu keahlian teknis. **Gratis.**
 
 **[→ Daftar & Buat Kampanye Pertama Anda](https://amanahflow.vercel.app/register)**
+
+---
+
+## Menjalankan Lokal
+
+Butuh Node.js 18+, pnpm (atau npm), project [Supabase](https://supabase.com), dan akun [Mayar](https://mayar.id). Langkah lengkap ada di [SETUP.md](./SETUP.md).
+
+```bash
+pnpm install                 # atau npm install
+cp .env.example .env.local   # lalu isi nilainya
+pnpm dev                     # http://localhost:3000
+pnpm build && pnpm start     # mode produksi
+pnpm lint
+```
+
+| Variabel | Kegunaan |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Koneksi Supabase: auth, database, realtime, dan storage |
+| `SUPABASE_SERVICE_ROLE_KEY` | Dipakai webhook Mayar untuk memperbarui status donasi |
+| `MAYAR_API_BASE_URL`, `MAYAR_API_KEY` | API Mayar (sandbox `https://api.mayar.club/hl/v1`, produksi `https://api.mayar.id/hl/v1`) |
+| `NEXT_PUBLIC_APP_URL` | URL aplikasi untuk link kampanye dan redirect pembayaran |
+
+`GEMINI_API_KEY` dan `APP_URL` di `.env.example` tidak dipakai kode.
+
+Folder `supabase/` (migration, seed, template email) sudah tidak ada di repo ini: folder itu masuk `.gitignore` dan hanya disimpan lokal. Jadi langkah migration dan template email di SETUP.md butuh salinan lokal folder itu. Selain itu, buat bucket storage publik `campaign-covers` untuk gambar sampul kampanye, dan arahkan webhook Mayar ke `/api/webhooks/mayar`.
 
 ---
 
