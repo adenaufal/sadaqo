@@ -116,13 +116,15 @@ pnpm lint
 | Variabel | Kegunaan |
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Koneksi Supabase: auth, database, realtime, dan storage |
-| `SUPABASE_SERVICE_ROLE_KEY` | Dipakai webhook Mayar untuk memperbarui status donasi |
+| `SUPABASE_SERVICE_ROLE_KEY` | Hanya dipakai webhook Mayar, yang sekarang dimatikan (lihat di bawah) |
 | `MAYAR_API_BASE_URL`, `MAYAR_API_KEY` | API Mayar (sandbox `https://api.mayar.club/hl/v1`, produksi `https://api.mayar.id/hl/v1`) |
 | `NEXT_PUBLIC_APP_URL` | URL aplikasi untuk link kampanye dan redirect pembayaran |
 
 `GEMINI_API_KEY` dan `APP_URL` di `.env.example` tidak dipakai kode.
 
-Folder `supabase/` (migration, seed, template email) sudah tidak ada di repo ini: folder itu masuk `.gitignore` dan hanya disimpan lokal. Jadi langkah migration dan template email di SETUP.md butuh salinan lokal folder itu. Selain itu, buat bucket storage publik `campaign-covers` untuk gambar sampul kampanye, dan arahkan webhook Mayar ke `/api/webhooks/mayar`.
+Folder `supabase/` (migration, seed, template email) sudah tidak ada di repo ini: folder itu masuk `.gitignore` dan hanya disimpan lokal. Jadi langkah migration dan template email di SETUP.md butuh salinan lokal folder itu. Selain itu, buat bucket storage publik `campaign-covers` untuk gambar sampul kampanye.
+
+**Webhook Mayar dimatikan.** `/api/webhooks/mayar` sekarang selalu membalas `410 Gone`. Versi sebelumnya menandai donasi `paid` memakai service-role key tanpa memastikan request benar-benar datang dari Mayar, jadi siapa pun bisa memalsukan pembayaran. Selama webhook mati, status donasi tidak berubah otomatis dan total kampanye tidak bertambah. Kode lamanya ada di riwayat git (commit `37938b2`). Hidupkan lagi hanya bersama pengecekan asal request, lalu arahkan webhook Mayar ke `/api/webhooks/mayar`.
 
 ---
 
